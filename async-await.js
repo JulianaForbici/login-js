@@ -1,5 +1,3 @@
-const axios require('axios');
-
 const loginUser = (email, password) => {
     return new Promise((resolve, reject) => {
         const error = false;
@@ -66,8 +64,3 @@ const displayUser = async () => {
 };
 
 displayUser();
-
-axios.get('https://jsonplaceholder.typicode.com/users/1')
-.then((response) => {
-    console.log({data : response.data});
-});
