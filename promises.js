@@ -1,0 +1,53 @@
+const loginUser = (email, password) => {
+    return new Promise((resolve, reject) => {
+        const error = false;
+
+        if(error){
+            reject(new Error('Login failed'));
+        }
+        console.log('User logged in');
+        resolve({ email });
+    });
+};
+
+loginUser('juliana@example.com', 'password123')
+.then((user) =>  getUserVideos(user.email))
+.then((videos) => getVideoDetails(videos[0]))
+.catch((error) => console.log({error}));
+
+const getUserVideos = (email) => {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log('getUserVideos')
+            resolve(['video1', 'video2', 'video3']);
+        }, 2000);
+    });
+};
+
+const getVideoDetails = (video) => {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log('getVideoDetails')
+            resolve({ title: 'Video Title' });
+        }, 2500);
+    });
+};
+
+// promisse.all
+
+const yt = new Promise(resolve => {
+    setTimeout(() => {
+        resolve('YouTube Video');
+    }, 2000);
+})
+
+const fb = new Promise(resolve => {
+    setTimeout(() => {
+        resolve('Facebook Video');
+    }, 3000);
+})
+
+Promise.all([yt, fb])
+.then((result) => {
+    console.log({result});
+});
